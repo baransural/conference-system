@@ -1,0 +1,34 @@
+{
+  "name": "conference-system",
+  "version": "1.0.0",
+  "description": "Konferans Bildiri Gönderim ve Hakem Değerlendirme Sistemi (BMB315 dönem projesi)",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js",
+    "test": "jest --runInBand --forceExit",
+    "db:init": "node backend/utils/initDb.js"
+  },
+  "author": "Baran Sural - 2230656058",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.0",
+    "mysql2": "^3.11.0",
+    "redis": "^4.7.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/backend/tests/**/*.test.js"]
+  }
+}

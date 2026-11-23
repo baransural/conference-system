@@ -1,0 +1,25 @@
+# Bağımlılıklar
+node_modules/
+
+# Gizli bilgiler - ASLA Git'e eklenmemeli
+.env
+.env.*
+!.env.example
+
+# Yüklenen bildiri dosyaları (klasör yapısı .gitkeep ile korunur)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Loglar
+logs/
+*.log
+npm-debug.log*
+
+# Test kapsam raporları
+coverage/
+
+# İşletim sistemi / editör
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
