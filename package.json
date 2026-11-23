@@ -7,7 +7,7 @@
     "start": "node backend/server.js",
     "dev": "node --watch backend/server.js",
     "test": "jest --runInBand --forceExit",
-    "db:init": "node backend/utils/initDb.js"
+    "db:seed": "node backend/utils/seed.js"
   },
   "author": "Baran Sural - 2230656058",
   "license": "ISC",
