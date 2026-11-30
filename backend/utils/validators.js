@@ -77,4 +77,24 @@ function oneOf(value, allowed, label) {
   return value;
 }
 
-module.exports = { cleanText, text, email, password, id, pagination, oneOf };
+
+/** "YYYY-MM-DD" biçiminde ve gerçekten var olan bir tarih mi? (örn. 2027-02-30 geçersiz) */
+function date(value, label, { required = true } = {}) {
+  if (value === undefined || value === null || value === '') {
+    if (required) throw new ApiError(400, `${label} zorunludur.`, { field: label });
+    return null;
+  }
+  const str = String(value);
+  const d = new Date(`${str}T00:00:00Z`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(str) || Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== str) {
+    throw new ApiError(400, `${label} YYYY-AA-GG biçiminde geçerli bir tarih olmalıdır.`, { field: label });
+  }
+  return str;
+}
+
+/** Form alanlarından gelen "true"/"false" metnini boolean'a çevirir. */
+function bool(value) {
+  return value === true || value === 'true' || value === '1' || value === 'on';
+}
+
+module.exports = { cleanText, text, email, password, id, pagination, oneOf, date, bool };
