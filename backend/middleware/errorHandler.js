@@ -29,6 +29,7 @@ function errorHandler(err, req, res, next) {
     message = 'Bu kayıt zaten mevcut.';
     if (/uq_users_email/.test(err.message)) message = 'Bu e-posta adresi zaten kayıtlı.';
     if (/uq_assignment/.test(err.message)) message = 'Bu hakem bu bildiriye zaten atanmış.';
+    if (/uq_review_assignment/.test(err.message)) message = 'Bu atama için zaten bir değerlendirme yapılmış.';
   } else if (err.code === 'ER_ROW_IS_REFERENCED_2') {
     // Başka tabloların bağlı olduğu kayıt silinmeye çalışıldı (FOREIGN KEY RESTRICT)
     status = 409;

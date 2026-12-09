@@ -97,4 +97,13 @@ function bool(value) {
   return value === true || value === 'true' || value === '1' || value === 'on';
 }
 
-module.exports = { cleanText, text, email, password, id, pagination, oneOf, date, bool };
+/** 1-10 arası tam sayı puan (değerlendirme kriterleri). */
+function score(value, label) {
+  const n = Number(value);
+  if (value === '' || value === null || value === undefined || !Number.isInteger(n) || n < 1 || n > 10) {
+    throw new ApiError(400, `${label} 1 ile 10 arasında bir tam sayı olmalıdır.`, { field: label });
+  }
+  return n;
+}
+
+module.exports = { cleanText, text, email, password, id, pagination, oneOf, date, bool, score };
