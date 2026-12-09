@@ -3,6 +3,7 @@
 const config = require('./config/env');
 const { pool } = require('./config/db');
 const app = require('./app');
+const cache = require('./services/cacheService');
 
 async function start() {
   try {
@@ -14,6 +15,9 @@ async function start() {
     console.error(`        Neden: ${err.code || err.message}`);
     process.exit(1);
   }
+
+  // Redis'e bağlan. Bağlanamazsa uygulama MySQL ile çalışmaya devam eder (Cache-Aside'ın güvencesi).
+  cache.connect();
 
   app.listen(config.port, () => {
     console.log(`[Sunucu] http://localhost:${config.port} adresinde çalışıyor.`);

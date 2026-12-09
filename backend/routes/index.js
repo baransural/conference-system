@@ -1,5 +1,4 @@
 // Tüm API route'larının toplandığı yer. app.js bunu "/api" altına bağlar.
-// Yeni modüller (reviews, assignments) sonraki aşamalarda buraya eklenecek.
 const express = require('express');
 
 const router = express.Router();
@@ -10,5 +9,8 @@ router.use('/auth', require('./authRoutes'));
 router.use('/users', require('./userRoutes'));
 router.use('/conferences', require('./conferenceRoutes'));
 router.use('/papers', require('./paperRoutes'));
+router.use('/assignments', require('./assignmentRoutes'));
+router.use('/reviews', require('./reviewRoutes'));
+router.use('/', require('./miscRoutes')); // /dashboard/stats ve /cache/stats
 
 module.exports = router;
