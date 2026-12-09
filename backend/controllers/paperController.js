@@ -13,6 +13,8 @@
 const paperModel = require('../models/paperModel');
 const conferenceModel = require('../models/conferenceModel');
 const upload = require('../middleware/upload');
+const cache = require('../services/cacheService');
+const crypto = require('crypto');
 const ApiError = require('../utils/ApiError');
 const v = require('../utils/validators');
 
@@ -69,11 +71,16 @@ async function list(req, res, next) {
       limit,
       offset,
     };
-    const { rows, total } = await paperModel.list(req.user, filters);
-    res.status(200).json({
-      data: rows,
-      pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    // CACHE-ASIDE: anahtar kullanıcıya + filtrelere özeldir (yazar/hakem farklı liste görür).
+    // Aynı kullanıcı aynı filtreyle tekrar sorarsa liste Redis'ten gelir.
+    const hash = crypto.createHash('sha1').update(JSON.stringify(filters)).digest('hex').slice(0, 16);
+    const key = `papers:list:${req.user.role}:${req.user.id}:${hash}`;
+    const { value, source } = await cache.getOrSet(key, undefined, async () => {
+      const { rows, total } = await paperModel.list(req.user, filters);
+      return { data: rows, pagination: { page, limit, total, totalPages: Math.ceil(total / limit) } };
     });
+    res.set('X-Cache', source); // HIT / MISS / BYPASS
+    res.status(200).json(value);
   } catch (err) {
     next(err);
   }
@@ -153,6 +160,7 @@ async function create(req, res, next) {
     }
 
     const id = await paperModel.create(paper);
+    await cache.invalidate('papers:', 'dashboard:'); // liste ve istatistikler değişti
     res.status(201).json({ paper: await paperModel.findById(id) });
   } catch (err) {
     await upload.deleteFile(savedName); // DB hatasında yetim dosya kalmasın
@@ -207,6 +215,7 @@ async function update(req, res, next) {
 
     await paperModel.update(id, changes);
     if (newName && old) await upload.deleteFile(old.filePath); // eski PDF'i temizle
+    await cache.invalidate('papers:', 'dashboard:');
 
     res.status(200).json({ paper: await paperModel.findById(id) });
   } catch (err) {
@@ -224,6 +233,7 @@ async function updateStatus(req, res, next) {
     if (!paper) throw new ApiError(404, 'Bildiri bulunamadı.');
     if (paper.status === 'Taslak') throw new ApiError(400, 'Taslak durumundaki bildirinin durumu değiştirilemez.');
     await paperModel.setStatus(id, status);
+    await cache.invalidate('papers:', 'dashboard:');
     res.status(200).json({ paper: await paperModel.findById(id) });
   } catch (err) {
     next(err);
@@ -247,6 +257,7 @@ async function remove(req, res, next) {
     const stored = await paperModel.getStoredFile(id);
     await paperModel.remove(id);
     if (stored) await upload.deleteFile(stored.filePath);
+    await cache.invalidate('papers:', 'dashboard:');
     res.status(204).send();
   } catch (err) {
     next(err);

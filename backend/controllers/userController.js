@@ -8,6 +8,7 @@
 const bcrypt = require('bcrypt');
 const config = require('../config/env');
 const userModel = require('../models/userModel');
+const cache = require('../services/cacheService');
 const ApiError = require('../utils/ApiError');
 const v = require('../utils/validators');
 
@@ -95,6 +96,8 @@ async function update(req, res, next) {
     await userModel.updateProfile(id, profile);
     if (newRole && newRole !== target.role) await userModel.updateRole(id, newRole);
     if (newPasswordHash) await userModel.updatePassword(id, newPasswordHash);
+    // Ad/rol değişimi bildiri listelerindeki yazar adlarını ve istatistikleri etkiler.
+    await cache.invalidate('papers:', 'dashboard:');
 
     res.status(200).json({ user: await userModel.findById(id) });
   } catch (err) {
@@ -109,6 +112,7 @@ async function remove(req, res, next) {
     // Bildirisi olan yazar silinirse FOREIGN KEY (RESTRICT) hatası -> errorHandler 409 döner.
     const deleted = await userModel.remove(id);
     if (!deleted) throw new ApiError(404, 'Kullanıcı bulunamadı.');
+    await cache.invalidate('papers:', 'dashboard:');
     res.status(204).send();
   } catch (err) {
     next(err);
