@@ -200,4 +200,4 @@ npm test
 ![Mobil dashboard](docs/screenshots/10-mobil-dashboard.png)
 
 ## Yapay Zekâ Kullanım Beyanı
-Bu projenin geliştirilmesinde yapay zekâ asistanı (Anthropic Claude) kod yazımı, mimari önerisi, test yazımı ve dokümantasyon konusunda yardımcı olarak kullanılmıştır. Üretilen kod tarafımdan yerel ortamımda (MySQL + Redis/Memurai) kurulup çalıştırılarak test edilmiş, her aşama ayrı commit olarak Git geçmişine eklenmiştir. Commit geçmişi ve tarihleri gerçektir, değiştirilmemiştir.
+Bu projenin geliştirilmesinde yapay zekâ asistanı (Anthropic Claude) kod yazımı, mimari önerisi, test yazımı ve dokümantasyon konusunda yardımcı olarak kullanılmıştır. Üretilen kod tarafımdan yerel ortamımda (MySQL + Redis/Memurai) kurulup çalıştırılarak test edilmiş, her aşama ayrı commit olarak Git geçmişine eklenmiştir. Commit geçmişi ve tarihleri gerçek, değiştirilmemiştir.
