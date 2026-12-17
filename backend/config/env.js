@@ -15,7 +15,11 @@ const config = {
     port: parseInt(process.env.DB_PORT, 10) || 3306,
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'conference_system',
+    // GÜVENLİK: Testler tabloları temizler. Bu yüzden test ortamında asla gerçek veritabanı
+    // değil, ayrı bir test veritabanı (varsayılan: <DB_NAME>_test) kullanılır.
+    database: isTest
+      ? process.env.DB_NAME_TEST || `${process.env.DB_NAME || 'conference_system'}_test`
+      : process.env.DB_NAME || 'conference_system',
   },
 
   jwt: {
@@ -23,7 +27,7 @@ const config = {
     expiresIn: process.env.JWT_EXPIRES_IN || '8h',
   },
 
-  bcryptRounds: parseInt(process.env.BCRYPT_ROUNDS, 10) || 10,
+  bcryptRounds: isTest ? 4 : parseInt(process.env.BCRYPT_ROUNDS, 10) || 10, // testlerde hızlı hash
 
   redis: {
     enabled: process.env.REDIS_ENABLED !== 'false',
@@ -33,7 +37,8 @@ const config = {
 
   upload: {
     maxFileSizeBytes: (parseInt(process.env.MAX_FILE_SIZE_MB, 10) || 10) * 1024 * 1024,
-    dir: path.join(__dirname, '..', 'uploads'),
+    // Testlerde yüklenen PDF'ler gerçek uploads klasörüne karışmasın diye geçici klasör kullanılır.
+    dir: isTest ? path.join(require('os').tmpdir(), 'kbgs-test-uploads') : path.join(__dirname, '..', 'uploads'),
   },
 };
 

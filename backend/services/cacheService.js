@@ -155,6 +155,11 @@ async function getStats() {
   };
 }
 
+/** Redis şu an kullanılabilir mi? (testler ve izleme için) */
+function isReady() {
+  return ready;
+}
+
 /** Test/sunucu kapanışı için bağlantıyı kapatır. */
 async function disconnect() {
   if (client) {
@@ -172,4 +177,4 @@ function resetStats() {
   stats.hits = stats.misses = stats.bypass = stats.errors = stats.invalidations = 0;
 }
 
-module.exports = { connect, getOrSet, invalidate, getStats, disconnect, resetStats };
+module.exports = { connect, getOrSet, invalidate, getStats, disconnect, resetStats, isReady };
