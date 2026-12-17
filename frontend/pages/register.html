@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kayıt Ol - Konferans Bildiri Sistemi</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-hero">
+      <div class="brand" style="border:0;padding:0"><span class="brand-mark">K</span><span>Konferans Bildiri<br>Gönderim Sistemi</span></div>
+      <h1>Yazar olarak kaydolun ve bildirinizi gönderin.</h1>
+      <ul>
+        <li>Kayıt olan herkes <strong>Yazar</strong> rolüyle başlar</li>
+        <li>Hakem ve yönetici rollerini yalnızca yönetici atar</li>
+      </ul>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-box">
+        <h1>Kayıt Ol</h1>
+        <p class="muted">Birkaç bilgiyle hesabınızı oluşturun.</p>
+        <div id="alert" class="form-alert error hidden" role="alert"></div>
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="fullName">Ad soyad</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">E-posta</label>
+            <input id="email" name="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="institution">Kurum (isteğe bağlı)</label>
+            <input id="institution" name="institution" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="password">Şifre</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required>
+            <span class="hint">En az 8 karakter; en az bir harf ve bir rakam içermeli.</span>
+          </div>
+          <div class="field">
+            <label for="password2">Şifre (tekrar)</label>
+            <input id="password2" name="password2" type="password" autocomplete="new-password" required>
+          </div>
+          <button id="submit" class="btn btn-primary btn-block" type="submit">Kayıt Ol</button>
+        </form>
+        <p class="auth-foot">Zaten hesabınız var mı? <a href="/pages/login.html">Giriş yapın</a></p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/register.js"></script>
+</body>
+</html>

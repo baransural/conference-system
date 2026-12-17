@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giriş Yap - Konferans Bildiri Sistemi</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-hero">
+      <div class="brand" style="border:0;padding:0"><span class="brand-mark">K</span><span>Konferans Bildiri<br>Gönderim Sistemi</span></div>
+      <h1>Bildirilerinizi tek yerden gönderin, değerlendirin ve takip edin.</h1>
+      <ul>
+        <li>Yazarlar için kolay bildiri gönderimi ve durum takibi</li>
+        <li>Hakemler için atanmış bildirilere puanlı değerlendirme</li>
+        <li>Yöneticiler için hakem atama, karar ve istatistik paneli</li>
+      </ul>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-box">
+        <h1>Giriş Yap</h1>
+        <p class="muted">Hesabınıza e-posta ve şifrenizle giriş yapın.</p>
+        <div id="alert" class="form-alert error hidden" role="alert"></div>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">E-posta</label>
+            <input id="email" name="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Şifre</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <button id="submit" class="btn btn-primary btn-block" type="submit">Giriş Yap</button>
+        </form>
+        <p class="auth-foot">Hesabınız yok mu? <a href="/pages/register.html">Kayıt olun</a></p>
+        <div class="demo-box">
+          <strong>Örnek hesaplar</strong> (README'de de listelenir):<br>
+          Yönetici: <code>admin@konferans.local</code> / <code>Admin1234</code><br>
+          Yazar: <code>yazar@konferans.local</code> / <code>Yazar1234</code><br>
+          Hakem: <code>hakem@konferans.local</code> / <code>Hakem1234</code>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>
