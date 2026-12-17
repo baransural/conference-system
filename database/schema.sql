@@ -13,6 +13,10 @@
 --   review_assignments (1) ──── (0..1) reviews : her atama için en fazla bir değerlendirme
 -- =====================================================================
 
+-- İstemci hangi karakter kümesiyle bağlanırsa bağlansın (örn. Windows komut satırı),
+-- bu dosyadaki Türkçe karakterlerin (ENUM değerleri dahil) bozulmadan yüklenmesini sağlar.
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS conference_system
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_turkish_ci;
